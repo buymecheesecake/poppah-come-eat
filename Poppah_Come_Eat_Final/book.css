@@ -1,0 +1,25 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #e8dfd2; color: #302a24; font: 16px Georgia, serif; }
+main { min-height: 100svh; display: grid; place-content: center; justify-items: center; gap: 14px; padding: 14px; }
+.book { position: relative; width: min(92vw, calc((100svh - 90px) * .75), 680px); aspect-ratio: 3 / 4; perspective: 1450px; touch-action: pan-y pinch-zoom; }
+.page { position: absolute; inset: 0; background: #f8ebd5; box-shadow: 0 1px 2px #44301912, 0 7px 18px #44301916, 0 20px 42px #4430190d; }
+.page img { position: absolute; inset: 0; width: 100%; height: 100%; user-select: none; }
+.leaf { position: absolute; inset: 0; transform-origin: left center; transform-style: preserve-3d; pointer-events: none; }
+.face { position: absolute; inset: 0; backface-visibility: hidden; background-color: #f8ebd5; background-size: 100% 100%; }
+.face.reverse { transform: rotateY(180deg); background-image: linear-gradient(90deg,#0002,transparent 18%); }
+.face.front::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg,#0001,transparent 25%,transparent 86%,#0001); }
+nav { display: grid; grid-template-columns: 44px minmax(172px,auto) 44px; align-items: center; gap: 12px; text-align: center; }
+button { border: 1px solid #78635866; background: #f8efe1; color: inherit; width: 44px; height: 44px; border-radius: 50%; font-size: 21px; cursor: pointer; }
+button:hover:enabled { background: #fff7eb; }
+button:focus-visible { outline: 2px solid #8d463b; outline-offset: 3px; }
+button:disabled { opacity: .38; cursor: default; }
+.sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.face img { width: 100%; height: 100%; position: absolute; inset: 0; }
+
+/* The original photograph fits inside the printed Polaroid window. */
+.page .cover-photo, .face .cover-photo {
+  inset: 52.28% auto auto 58.66%;
+  width: 33.98%;
+  height: 33.98%;
+}
